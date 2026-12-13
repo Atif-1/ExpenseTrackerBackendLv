@@ -73,7 +73,8 @@ RAZORPAY_KEY_ID	    Razorpay key
 RAZORPAY_KEY_SECRET	Razorpay secret
 AWS_ACCESS_KEY	    AWS S3 access key
 AWS_SECRET_KEY	    AWS S3 secret key
-S3_BUCKET	          S3 bucket name
+S3_BUCKET	           S3 bucket name
+
 
                       
 ## API Endpoints
@@ -88,13 +89,7 @@ POST	/api/payments/subscribe	  Initiate Razorpay subscription
 POST	/api/payments/webhook	    Razorpay webhook (verified)
 POST	/api/files/upload	        Upload file to S3
 GET	/api/files/:id/download	    Get signed S3 URL
-Deployment
 
-    Production: AWS EC2 (Nginx + PM2) + RDS (MySQL)
 
-    Alternative: Render (app) + managed PostgreSQL
-
-License
-
-MIT
-
+## Deployment
+Render+Github
