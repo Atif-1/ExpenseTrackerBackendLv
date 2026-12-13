@@ -1,0 +1,100 @@
+# Expense Tracker
+
+A full-stack expense tracking application with subscription-based premium features, secure file storage, and payment integration.
+
+## Tech Stack
+
+## Layer	Technology
+Backend	Node.js, Express.js
+Frontend	React.js
+Database	MySQL (via Sequelize ORM)
+Authentication	JWT (Access + Refresh tokens), RBAC
+Payments	Razorpay (subscriptions + one-time)
+File Storage	AWS S3 (signed URLs)
+Deployment	AWS EC2 + RDS / Render
+
+## Features
+
+- JWT-based authentication with role-based access control
+- CRUD operations for expenses (create, read, update, delete)
+- Razorpay subscription integration with webhook verification
+- AWS S3 for secure file upload/download with signed URLs
+- Report generation and export
+
+## Project Structure
+   expense-tracker/
+├── src/
+│   ├── config/          # DB connection, env config
+│   ├── controllers/     # Route handlers
+│   ├── middleware/      # Auth, error handling, validation
+│   ├── models/          # Sequelize models
+│   ├── routes/          # Express route definitions
+│   ├── services/        # Business logic (payments, S3)
+│   └── utils/           # Helpers, formatters
+├── public/              # React frontend (build output)
+├── .env.example         # Environment variables template
+├── package.json
+└── server.js   
+
+## Getting Started
+### Prerequisites
+
+    Node.js 18+
+
+    MySQL 8+
+
+    AWS account (for S3)
+
+    Razorpay account (for payments)
+
+### Setup
+# Clone
+git clone https://github.com/yourusername/expense-tracker.git
+cd expense-tracker
+
+# Install dependencies
+npm install
+
+# Environment
+cp .env.example .env
+# Fill in your DB credentials, AWS keys, Razorpay keys
+
+# Run
+npm run dev   
+
+## Environment Variables
+### Variable	      ###Description
+DB_HOST	            MySQL host
+DB_USER	            MySQL user
+DB_PASSWORD	        MySQL password
+DB_NAME	            Database name
+JWT_SECRET	        JWT signing secret
+RAZORPAY_KEY_ID	    Razorpay key
+RAZORPAY_KEY_SECRET	Razorpay secret
+AWS_ACCESS_KEY	    AWS S3 access key
+AWS_SECRET_KEY	    AWS S3 secret key
+S3_BUCKET	          S3 bucket name
+
+                      
+## API Endpoints
+###Method	###Endpoint	          ###Description
+POST	/api/auth/register	      User registration
+POST	/api/auth/login	          Login (returns JWT)
+GET	/api/expenses	              List expenses (paginated)
+POST	/api/expenses	            Create expense
+PUT	/api/expenses/:id	          Update expense
+DELETE	/api/expenses/:id	      Delete expense
+POST	/api/payments/subscribe	  Initiate Razorpay subscription
+POST	/api/payments/webhook	    Razorpay webhook (verified)
+POST	/api/files/upload	        Upload file to S3
+GET	/api/files/:id/download	    Get signed S3 URL
+Deployment
+
+    Production: AWS EC2 (Nginx + PM2) + RDS (MySQL)
+
+    Alternative: Render (app) + managed PostgreSQL
+
+License
+
+MIT
+
